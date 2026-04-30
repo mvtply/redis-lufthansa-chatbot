@@ -1,0 +1,29 @@
+{
+  "name": "redis-lufthansa-chatbot",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Redis x Lufthansa branded chatbot demo with a Redis-backed mock answer store.",
+  "type": "module",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "test": "npm run test -w apps/api && npm run test -w apps/web",
+    "lint:helm": "helm lint charts/redis-lufthansa-chatbot",
+    "template:helm": "helm template redis-lufthansa-chatbot charts/redis-lufthansa-chatbot",
+    "fetch:assets": "bash scripts/fetch-assets.sh",
+    "docker:build": "bash scripts/build-images.sh",
+    "docker:push": "bash scripts/push-images.sh",
+    "deploy": "bash scripts/deploy-helm.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

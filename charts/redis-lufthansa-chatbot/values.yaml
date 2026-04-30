@@ -1,0 +1,39 @@
+replicaCount:
+  web: 1
+  api: 1
+
+image:
+  repository: docker.io/mannivattapally897/redis-lufthansa-chatbot
+  tag: dev
+  pullPolicy: IfNotPresent
+
+service:
+  web:
+    type: ClusterIP
+    port: 80
+  api:
+    port: 8080
+
+redis:
+  image: redis:7-alpine
+  port: 6379
+  persistence:
+    enabled: false
+    size: 1Gi
+  resources: {}
+
+ingress:
+  enabled: false
+  className: ""
+  host: redis-lufthansa.local
+  tls:
+    enabled: false
+    secretName: redis-lufthansa-tls
+
+resources:
+  web: {}
+  api: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

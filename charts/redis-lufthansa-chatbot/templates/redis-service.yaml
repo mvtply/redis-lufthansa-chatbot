@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "redis-lufthansa-chatbot.fullname" . }}-redis
+  labels:
+    {{- include "redis-lufthansa-chatbot.labels" . | nindent 4 }}
+    app.kubernetes.io/component: redis
+spec:
+  type: ClusterIP
+  ports:
+    - port: {{ .Values.redis.port }}
+      targetPort: redis
+      protocol: TCP
+      name: redis
+  selector:
+    {{- include "redis-lufthansa-chatbot.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: redis
