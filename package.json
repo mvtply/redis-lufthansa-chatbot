@@ -20,7 +20,7 @@
     "deploy": "bash scripts/deploy-helm.sh"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2",
+    "concurrently": "^9.2.4",
     "typescript": "^5.8.3"
   },
   "engines": {
